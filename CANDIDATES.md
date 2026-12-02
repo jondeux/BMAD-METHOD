@@ -1,6 +1,6 @@
 # Instruction candidates
 
-All submitted candidates are approved and recorded in [AGENTS.md](AGENTS.md#approved-learnings).
+Approved candidates are recorded in [AGENTS.md](AGENTS.md#approved-learnings). Unapproved candidates remain below until approved.
 
 ## Approved on 2026-11-27
 
@@ -24,3 +24,7 @@ All submitted candidates are approved and recorded in [AGENTS.md](AGENTS.md#appr
 11. **Remove older active installs after an upgrade.** Reconcile the local and hosted listings by exact identity and version, uninstall superseded active entries, and verify that the installed list contains only the new version. Keep rollback archives and pinned runtimes needed by saved runs. On 2026-11-28, Codex Settings showed local v0.4.1 and hosted v0.4.0 as enabled. Uninstalling the older entry by its verified hosted identity left v0.4.1 as the only active install. The older private release remained available as an uninstalled catalog entry. Scope includes Autonomous Delivery installation and release handoffs.
 
 12. **Test planning-first delivery with blind intake.** Send the raw intake to Delivery and keep expected routes and handoffs in a separate evaluator guide. Score the next step against the saved artifact and outstanding decision. Record the scoped mixed package as separate compatibility evidence. On 2026-11-28, the owner corrected both the original build-before-brief order and the inclusion of workflow guidance next to projects 9–12. Scope includes Autonomous Delivery test design, reporting, and orchestration. [Revised sample pack](.ai-context/autonomous-delivery-smoke-projects.md)
+
+## Pending
+
+13. **Check sitemap parity when refreshing an offline documentation mirror.** Compare canonical URL sets against each live source sitemap, then verify mirrored content and local links. Evidence from 2026-12-02: the BMad reference mirror had 160 pages while the four live sitemaps listed 175; after refresh, all 175 pages matched and 21,929 local links resolved. Scope: offline mirrors of BMad documentation. [Main docs sitemap](https://docs.bmad-method.org/sitemap-0.xml), [Creative Intelligence Suite sitemap](https://cis-docs.bmad-method.org/sitemap.xml), [Game Dev Studio sitemap](https://game-dev-studio-docs.bmad-method.org/sitemap.xml), [Test Architect sitemap](https://bmad-code-org.github.io/bmad-method-test-architecture-enterprise/sitemap.xml)
