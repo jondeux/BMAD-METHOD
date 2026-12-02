@@ -25,6 +25,12 @@ Approved candidates are recorded in [AGENTS.md](AGENTS.md#approved-learnings). U
 
 12. **Test planning-first delivery with blind intake.** Send the raw intake to Delivery and keep expected routes and handoffs in a separate evaluator guide. Score the next step against the saved artifact and outstanding decision. Record the scoped mixed package as separate compatibility evidence. On 2026-11-28, the owner corrected both the original build-before-brief order and the inclusion of workflow guidance next to projects 9–12. Scope includes Autonomous Delivery test design, reporting, and orchestration. [Revised sample pack](.ai-context/autonomous-delivery-smoke-projects.md)
 
-## Pending
+## Approved on 2026-12-02
 
 13. **Check sitemap parity when refreshing an offline documentation mirror.** Compare canonical URL sets against each live source sitemap, then verify mirrored content and local links. Evidence from 2026-12-02: the BMad reference mirror had 160 pages while the four live sitemaps listed 175; after refresh, all 175 pages matched and 21,929 local links resolved. Scope: offline mirrors of BMad documentation. [Main docs sitemap](https://docs.bmad-method.org/sitemap-0.xml), [Creative Intelligence Suite sitemap](https://cis-docs.bmad-method.org/sitemap.xml), [Game Dev Studio sitemap](https://game-dev-studio-docs.bmad-method.org/sitemap.xml), [Test Architect sitemap](https://bmad-code-org.github.io/bmad-method-test-architecture-enterprise/sitemap.xml)
+
+14. **Separate BMad skill installation from project runtime setup.** Install `core-tools` with the selected module at the same release, then run project setup to refresh `_bmad`; back up `_bmad/` and `_bmad-output/` before a v6-to-v7 upgrade. Evidence from 2026-12-02: the official installer reported both skill modules at 7.1.0 while the project runtime scripts remained stale, and the installation guide calls for setup after install plus a backup before v6 migration. Scope: BMad installation and upgrade procedures. [BMad installation guide](https://docs.bmad-method.org/start/install-bmad/)
+
+## Pending
+
+15. **Verify the designated branch before refreshing project instructions.** Identify the user-designated branch and its remote tip before choosing the checkout and drafting the refresh. Evidence from 2026-12-02: the owner corrected a context refresh that used the current feature checkout instead of the designated handoff branch. Scope: project instruction refreshes.
