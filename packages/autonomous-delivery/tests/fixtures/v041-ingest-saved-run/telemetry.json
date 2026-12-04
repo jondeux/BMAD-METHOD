@@ -1,0 +1,62 @@
+{
+  "format": "bmad-delivery-telemetry",
+  "schema_version": 1,
+  "exporter_version": "0.4.1",
+  "status": "capability-unavailable",
+  "phase": "route",
+  "authority_mode": null,
+  "output_class": null,
+  "intake_kind": null,
+  "intake": {
+    "protocol_version": 1,
+    "revision": 1,
+    "catalog_version": 1,
+    "route_id": "sources",
+    "subtype": "ingest-note",
+    "decision_source": "owner",
+    "gate": "capability-unavailable",
+    "reason": "unsupported-selection",
+    "subscription_host": null,
+    "history": [
+      {
+        "revision": 1,
+        "catalog_version": 1,
+        "route_id": "sources",
+        "subtype": "ingest-note",
+        "decision_source": "owner",
+        "gate": "capability-unavailable",
+        "reason": "unsupported-selection",
+        "subscription_host": null,
+        "phase": "route",
+        "after_dispatch": 0
+      }
+    ],
+    "history_truncated": false
+  },
+  "verification_version": 2,
+  "dispatched": 0,
+  "initial_budget": null,
+  "budget": 3,
+  "budget_extensions": [],
+  "owner_inputs": {
+    "answers": 0,
+    "approvals": 0,
+    "proposals": 0
+  },
+  "required_checks_by_kind": null,
+  "latest_verification": null,
+  "published_artifacts": null,
+  "elapsed_basis": "last-saved-activity",
+  "elapsed_seconds": 0.0,
+  "retries": {
+    "recorded": 0,
+    "attempts_without_metadata": 0
+  },
+  "usage": {
+    "coverage": "unavailable",
+    "observed_events": 0,
+    "observed_tokens": null,
+    "native_nested_usage": "not-applicable",
+    "attempts": []
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "provenance": "Repacked from locally cached installed wheel contents after checking each RECORD file hash. The original wheel archives were unavailable; the rebuilt archive hashes differ from the lockfile wheel hashes.",
+  "platform": "CPython 3.11 on Linux aarch64, glibc 2.17 or later",
+  "files": {
+    "jinja2-3.1.6-py3-none-any.whl": "155f56a5c502e6bcfeecfca0a66338b453610bd7acc2e79823d6617d4a47486e",
+    "markupsafe-3.0.3-cp311-cp311-manylinux_2_17_aarch64.whl": "3764d8da916e57148f2d844017e1823afce2a7d82e8e7086da5c7b7689d162ad"
+  },
+  "source_records": {
+    "jinja2-3.1.6-py3-none-any.whl": {
+      "record_sha256": "2e9f60b12e1a436c1ac6fdbded6090b6b791eb8d6753935c49941846e05a294d",
+      "original_locked_wheel_sha256": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67"
+    },
+    "markupsafe-3.0.3-cp311-cp311-manylinux_2_17_aarch64.whl": {
+      "record_sha256": "2b194095935b3dfb9a2adfec2d0e71212b0f7c064d9d980663bbebcc0c937365",
+      "original_locked_wheel_sha256": "6b5420a1d9450023228968e7e6a9ce57f65d148ab56d2313fcd589eee96a7a50"
+    }
+  }
+}

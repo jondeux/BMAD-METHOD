@@ -1,0 +1,12 @@
+{
+  "upstream_commit": "d3861524fe06d70d3acfe28e993b6671f50ee022",
+  "files": {
+    "skills/core-tools/bmad-ingest/SKILL.md": "670140d17bfe35f28c5a38d0bdec463450c2d9d0ff3658d04f41e21fe1a4a161",
+    "skills/core-tools/bmad-ingest/bmod.toml": "567dd9b7f82015008f7369f2aa8b0f8f30ed885f09ad41650602008d36cfa1ac",
+    "skills/core-tools/bmad-ingest/customize.toml": "9d87dc0c4a28001cd6f4f22b9c22e05fc159290bdfdef6358ec0860a0a8a9598",
+    "skills/core-tools/bmod-core-tools/ingest-templates/template-meeting.md": "6a5af68fe9f078d091eff23122b8f8b4a886974130dbd9fe4a62f990ec7781c0",
+    "skills/core-tools/bmad/scripts/config_utils.py": "7ad9f52922d0f0120e1340c7d2b859c3b3dc4c2cfcaf1bdffee57bf4db6b2830",
+    "skills/core-tools/bmad/scripts/resolve_config.py": "21ea0e19cc36f5acfad5676184f9c88a54bb55f04fa51da09f2e47f50be07289",
+    "skills/core-tools/bmad/scripts/resolve_customization.py": "a0d954f41acef9033952e11db0a8c69cf55ac5715957a4cf938d95608b6352ec"
+  }
+}

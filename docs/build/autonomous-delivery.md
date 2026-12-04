@@ -5,6 +5,8 @@ description: "Use Autonomous Delivery Beta v0.4.1 to route raw intake, approve a
 
 Use `bmad-deliver` to turn an idea, brainstorm, research excerpt, or other authorized material into verified local files. Intake stays in the same saved run that builds, verifies, and publishes the result. Version 0.4.1 adds a chat questionnaire for owner decisions before dispatch.
 
+The independently packaged 0.4.2 development candidate is separate from the released 0.4.1 installation described below. It has opt-in offline test profiles for one cited text excerpt, isolated v7 Build Auto, and the v7 Product Brief, including a mixed run with the legacy Code stage first. These profiles require trusted workers and independent verification; the v7 Code and Brief profiles additionally require blocking reviewers, `uv`, and CPython 3.11 on Linux aarch64 with glibc 2.17 or later. Synthetic tests do not establish live-provider behavior or owner usefulness. Keep the matching runtime for each saved run, and obtain separate authorization before live testing, installation, or publication. The candidate's source and limitations are in `packages/autonomous-delivery/README.md` in the handoff checkout.
+
 :::tip[First run]
 Open the project in the coding workspace that has Autonomous Delivery Beta v0.4.1 enabled. Invoke `$bmad-deliver`, give it one small outcome, name the files or deliverable, supply observable checks, and answer the questionnaire. Ask it to return the saved run path, the artifact paths, and the check results.
 :::

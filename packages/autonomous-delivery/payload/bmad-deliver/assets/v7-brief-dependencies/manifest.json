@@ -1,0 +1,9 @@
+{
+  "provenance": "Repacked from locally cached installed wheel contents after checking each RECORD file hash. The original wheel archive was unavailable; the rebuilt archive hash differs from the lockfile wheel hash.",
+  "platform": "CPython 3.11 on Linux aarch64, glibc 2.17 or later",
+  "files": {
+    "pyyaml-6.0.3-cp311-cp311-manylinux_2_17_aarch64.whl": "8c56cc22823bdbba518a6ba1254d1afba077b5a5eeb13a54b8fba9cb1bec2d59"
+  },
+  "source_record_sha256": "616d98bb5b25eeb99c76831833d394a83899edb4bcc385803f84816a12cfc2d9",
+  "original_locked_wheel_sha256": "10892704fc220243f5305762e276552a0395f7beb4dbf9b14ec8fd43b57f126c"
+}

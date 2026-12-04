@@ -1,0 +1,24 @@
+{
+  "upstream_commit": "d3861524fe06d70d3acfe28e993b6671f50ee022",
+  "files": {
+    "skills/method/bmad-build-auto/SKILL.md": "98ca5857098b208508f8e046a2311d7e0aad7d30923bb03ab36857f41951d262",
+    "skills/method/bmad-build-auto/bmod.toml": "f148555b765f6599f46e2ba820e9f37ed6dca6762bb1ad7c4cd5d09ab3549fa7",
+    "skills/method/bmad-build-auto/customize.toml": "7ad9c14fc736cf91ffff2a9543b8c64be0cc01f386cdfa2e27988b67e366dadd",
+    "skills/method/bmad-build-auto/help/unattended-builds.md": "d7688e369c82d1071b90bf9c25a354785959dbf65fde8ca49a02e0bc13fa635e",
+    "skills/method/bmad-build-auto/plan-template.md": "64f6a889a95b9ec92d86f5e781816938ec1cac5f41e18afafd3b42ecee559e60",
+    "skills/method/bmad-build-auto/references/claims-check.md": "6cb20a86d819b95272876bca0dffef59ca07ba6a373d804295066751043867c0",
+    "skills/method/bmad-build-auto/references/deletion-check.md": "0f1f124e4e957147e89164a272b10bedc694ad0d9ad2618c8610ac74ee9cb0da",
+    "skills/method/bmad-build-auto/review-prompts/edge-case-hunter.md": "b909fe0ec8e4daaf2550d0ec783618c5146261d0dbc0e054698ce00d0905a3d1",
+    "skills/method/bmad-build-auto/review-prompts/verification-gap.md": "af41a1ae8be1100f64fb3cce2512c61b276ee4962146b46b99b1981c54502952",
+    "skills/method/bmad-build-auto/step-01-clarify-and-route.md": "235d2cbc155a9d3525e8a3021641439356ac48c097380eff7e97cd3df02e04cb",
+    "skills/method/bmad-build-auto/step-02-plan.md": "4fd16c16ddadfd96442feed1f334e9b117668c8941d1f12ed72f74a28f6c8deb",
+    "skills/method/bmad-build-auto/step-03-implement.md": "bbe36d05e0ad30e1398c4ece55705f0eb74fdd7feccf68415c45d29435a45089",
+    "skills/method/bmad-build-auto/step-04-review.md": "3f3ad7c473fce7cc1e0613381875d0668bf784fc765b108d4fc535f9cf9c41bb",
+    "skills/method/bmad-build-auto/workflow.md": "7d67d3abb419e873ca40d7b27a2de2ddd90639b682cd1178ab6c18ac42441af0",
+    "skills/core-tools/bmad/scripts/config_utils.py": "7ad9f52922d0f0120e1340c7d2b859c3b3dc4c2cfcaf1bdffee57bf4db6b2830",
+    "skills/core-tools/bmad/scripts/render_skill.py": "73bafdf24b674392b89b1fa4d9f993ea80268469c26f0310191a28f8dfa6a18f"
+  },
+  "runtime_dependencies": {
+    "jinja2": "3.1.6"
+  }
+}

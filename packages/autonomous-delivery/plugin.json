@@ -1,0 +1,23 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "autonomous-delivery-beta",
+  "version": "0.4.1",
+  "license": "MIT",
+  "description": "Package of the BMad delivery beta skill for bounded, resumable delivery of code, documents, or both in a local workspace.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Autonomous Delivery Beta",
+        "shortDescription": "Resume code and document work",
+        "longDescription": "Route ideas, research, and brainstorms through eight intake entry points in one saved run. Choose delegation and run settings with the chat questionnaire before dispatch. Native delivery covers run-local code, Product Briefs, and compatible mixed work. The Codex intake adapter has signed-in smoke evidence. Claude Code workspace intake is a preview with deterministic checks only. Requires Python 3.11 or later on a POSIX host and uv for native workflows.",
+        "category": "Productivity",
+        "capabilities": [
+          "Interactive"
+        ],
+        "defaultPrompt": "Help me scope a bounded delivery run for local code and documents.",
+        "logo": "./assets/delivery.svg",
+        "composerIcon": "./assets/delivery.svg"
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+# Autonomous Delivery companion candidate
+
+`payload/bmad-deliver/` is the editable source for the next Delivery candidate in this repository. The existing `skills/method/bmad-deliver/` tree and v0.4.1 archives are legacy release sources. Saved runs can refer to their worker paths, so keep those sources available for compatibility and rollback.
+
+Build in an isolated directory using `python3 -B build.py /tmp/delivery.zip` or add `--plugin` for the portable layout. The builder consumes files within this package root. `pinned-inputs.json` records the SHA-256 digest of the verified v0.4.1 standalone archive, its native inputs, original source paths, and the historical Product Brief revision. The builder checks the complete native file inventory and digests before producing an archive.
+
+The candidate preserves the v0.4.1 routes. Explicitly opted-in Ingest, standalone v7 Code, and v7 Product Brief profiles have synthetic offline coverage; none is qualified for live use. The offline Code and Brief profiles currently require `uv` and CPython 3.11 on Linux aarch64 with glibc 2.17 or later. Their dependency wheels were reconstructed from cached installed distributions after checking their recorded file hashes; their archive hashes differ from the original locked wheel hashes. `0.4.2` is a local development version, not a released or installed version. BMOD registration and a separate update source are deferred; the portable plugin does not claim membership in upstream BMad Method.
+
+Run package tests with `uv run --frozen python -B -m pytest -n 3 packages/autonomous-delivery/tests` from the repository root. For the existing controller tests against the candidate, set `PYTHONPATH=packages/autonomous-delivery/tests` and invoke pytest with `-p candidate_runtime_plugin`. These tests use the repository's legacy fixtures and are not an independent installed-plugin qualification.

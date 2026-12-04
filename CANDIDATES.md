@@ -34,3 +34,5 @@ Approved candidates are recorded in [AGENTS.md](AGENTS.md#approved-learnings). U
 ## Pending
 
 15. **Verify the designated branch before refreshing project instructions.** Identify the user-designated branch and its remote tip before choosing the checkout and drafting the refresh. Evidence from 2026-12-02: the owner corrected a context refresh that used the current feature checkout instead of the designated handoff branch. Scope: project instruction refreshes.
+
+16. **Verify workflow and renderer compatibility separately from the host upgrade.** Compare each packaged workflow and its helper inputs against the exact target release, then exercise the archived package before planning changes. Evidence from 2026-12-03: the v0.4.1 Delivery archive passed its offline smoke, while the v7.1.0 Build Auto entrypoint required a renderer flag absent from the archive and the old host setup expected a helper path absent from v7.1.0. Scope: Autonomous Delivery upgrades across BMad Method releases.

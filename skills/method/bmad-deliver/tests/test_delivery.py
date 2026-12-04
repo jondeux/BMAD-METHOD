@@ -533,13 +533,133 @@ def test_new_raw_run_is_refused_by_archived_v030_reader(workspace):
     assert result["dispatched"] == 0 and result["canonical_request_pending"]
     assert result["intake_gate"]["code"] == "missing-budget"
     run = workspace / "run"
-    assert command("telemetry", str(run))["exporter_version"] == "0.4.1"
+    runtime_version = subprocess.check_output([sys.executable, "-B", str(RUNNER), "--version"], text=True).strip()
+    assert command("telemetry", str(run))["exporter_version"] == runtime_version
     saved = {path: path.read_bytes() for path in run.rglob("*") if path.is_file()}
     runner = archived_runner(workspace)
     for action in ("status", "resume"):
         error = command(action, str(run), runner=runner, expect=1)
         assert "unsupported attempt version" in error
         assert {path: path.read_bytes() for path in run.rglob("*") if path.is_file()} == saved
+
+
+def test_archived_v041_rollback_resumes_its_saved_run(workspace, monkeypatch):
+    archive = REPO / ".ai-context/delivery-beta/bmad-deliver-beta-0.4.1.zip"
+    checksums = archive.with_name("autonomous-delivery-beta-0.4.1.zip.sha256").read_text().splitlines()
+    published = next(line.split()[0] for line in checksums if line.split()[-1] == archive.name)
+    assert hashlib.sha256(archive.read_bytes()).hexdigest() == published
+    installation = workspace / "archived"
+    with ZipFile(archive) as package:
+        package.extractall(installation)
+    scripts = installation / "bmad-deliver/scripts"
+    checked = subprocess.run(
+        [sys.executable, "-B", str(scripts / "check_install.py")], capture_output=True, text=True, check=True
+    )
+    assert "Verified 50 installed files" in checked.stdout
+    old_runner = scripts / "deliver.py"
+    monkeypatch.setenv("PYTHONPATH", str(scripts))
+    run = workspace / "run"
+    paused = command(*prepare(workspace, kind="code", budget=2), runner=old_runner, expect=2)
+    assert (paused["status"], paused["phase"], paused["dispatched"]) == ("budget-exhausted", "verify", 2)
+    assert state(run)["worker"] == [str(workspace / "fixture-worker")]
+    assert Path(state(run)["worker"][0]).is_file()
+    saved = (run / "state.json").read_bytes()
+    assert command("status", str(run))["status"] == "budget-exhausted"
+    assert (run / "state.json").read_bytes() == saved
+    restored = command("resume", str(run), "--budget", "3", runner=old_runner)
+    assert (restored["status"], restored["dispatched"]) == ("complete", 3)
+    assert (run / "artifacts/booking.py").is_file()
+
+
+@pytest.mark.parametrize("protocol", [3, 4, 5])
+def test_archived_v041_refuses_new_attempt_protocol_without_writing(workspace, protocol):
+    archive = REPO / ".ai-context/delivery-beta/bmad-deliver-beta-0.4.1.zip"
+    checksums = archive.with_name("autonomous-delivery-beta-0.4.1.zip.sha256").read_text().splitlines()
+    published = next(line.split()[0] for line in checksums if line.split()[-1] == archive.name)
+    assert hashlib.sha256(archive.read_bytes()).hexdigest() == published
+    installation = workspace / "archived"
+    with ZipFile(archive) as package:
+        package.extractall(installation)
+    runner = installation / "bmad-deliver/scripts/deliver.py"
+    start_intake(workspace, "Synthetic source", expect=2, worker=False)
+    run = workspace / "run"
+    synthetic = state(run)
+    synthetic["attempt_version"] = protocol
+    synthetic["execution_plan"] = {"route_id": "sources", "subtype": "ingest-note"}
+    (run / "state.json").write_text(json.dumps(synthetic))
+    saved = {path: path.read_bytes() for path in run.rglob("*") if path.is_file()}
+    for action in ("status", "resume"):
+        assert "unsupported attempt version" in command(action, str(run), runner=runner, expect=1)
+        assert {path: path.read_bytes() for path in run.rglob("*") if path.is_file()} == saved
+
+
+@pytest.mark.parametrize(
+    "kind,route,subtype",
+    [
+        ("code", "small", "code"),
+        ("non-code", "thinking", "product-brief"),
+        ("mixed", "small", "code-and-product-brief"),
+    ],
+)
+@pytest.mark.parametrize("budget_change", [False, True])
+def test_archived_v040_raw_classifier_receipt_survives_resume(
+    workspace, monkeypatch, kind, route, subtype, budget_change
+):
+    archive = REPO / ".ai-context/delivery-beta/bmad-deliver-beta-0.4.0.zip"
+    checksums = archive.with_name("autonomous-delivery-beta-0.4.0.zip.sha256").read_text().splitlines()
+    published = next(line.split()[0] for line in checksums if line.split()[-1] == archive.name)
+    assert hashlib.sha256(archive.read_bytes()).hexdigest() == published
+    installation = workspace / "archived-v040"
+    with ZipFile(archive) as package:
+        package.extractall(installation)
+    scripts = installation / "bmad-deliver/scripts"
+    old_runner = scripts / "deliver.py"
+    monkeypatch.setenv("PYTHONPATH", str(scripts))
+    checks = {"booking": TYPED_CHECKS["booking"]} if kind == "code" else {"caveat": TYPED_CHECKS["caveat"]}
+    if kind == "mixed":
+        checks = TYPED_CHECKS
+    names = {"code": "Availability query", "non-code": "Product Brief", "mixed": "Availability query and Product Brief"}
+    intake = {
+        **CODE_INTAKE,
+        "text": f"intake-no-receipt\n{BRIEF_LIMITATION}",
+        "kind": kind,
+        "checks": checks,
+        "authority": {"mode": "C", "outcome": "Check the trial", "deliverable": names[kind]},
+        "budget": 1 if budget_change else (4 if kind == "mixed" else 3),
+    }
+    paused = command(*intake_args(workspace, intake), runner=old_runner, expect=2)
+    assert paused["status"] == "interrupted" and paused["intake_revision"] == 1
+    run = workspace / "run"
+    job = run / "attempts/1/job.json"
+    receipt = job.with_name("receipt.json")
+    subprocess.run(
+        [
+            sys.executable,
+            "-B",
+            "-c",
+            "import json,sys; from intake_router import classification_receipt; from deliver import write_json; "
+            "from pathlib import Path; job=json.loads(Path(sys.argv[1]).read_text()); "
+            "write_json(Path(sys.argv[2]), classification_receipt(job,sys.argv[3],sys.argv[4]))",
+            str(job),
+            str(receipt),
+            route,
+            subtype,
+        ],
+        check=True,
+    )
+    saved = receipt.read_bytes()
+    resume = ("--budget", "4" if kind == "mixed" else "3") if budget_change else ()
+    completed = command("resume", run, *resume)
+    assert completed["status"] == "complete"
+    assert completed["classification"]["intake_revision"] == 1
+    assert state(run)["request"]["checks"] == checks
+    assert receipt.read_bytes() == saved
+    expected = (
+        ["bmad-build-auto", "bmad-product-brief"]
+        if kind == "mixed"
+        else ["bmad-build-auto" if kind == "code" else "bmad-product-brief"]
+    )
+    assert [item["workflow"] for item in completed["native_runs"]] == expected
 
 
 @pytest.mark.parametrize("raw", ["null", "[1, 2]"])

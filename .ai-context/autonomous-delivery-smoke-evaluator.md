@@ -29,6 +29,8 @@ In a research case, check that the returned report is processed into cited evide
 
 **Record the version boundary.** In v0.4.1, the plugin can infer an entry route and show a capability gate. Record the gate as the end of the automated portion when a handler is unavailable. If you continue the exercise with standalone BMad skills, record the manual handoffs and verify the final scoped Delivery result separately. A fully automated pass requires the plugin to select and complete the artifact handoffs as well as deliver the verified result. [Native delivery contract](../skills/method/bmad-deliver/references/run-record.md#beta-capabilities)
 
+For the 0.4.2 development candidate, record the exact profile and runtime separately from the installed 0.4.1 result. Synthetic offline evidence covers a single cited excerpt, isolated v7 Code, and v7 Product Brief including legacy Code → v7 Brief ordering and receipt recovery. It does not establish model quality, actual reviewer independence, a provider's included allowance, or owner usefulness. Keep any future approved live source and its expected findings outside the Delivery session, score the selected route and pending decision before guiding it, and verify the original typed checks and artifact hashes independently. Do not score an unapproved live dispatch or an assumed source-retention permission as a pass.
+
 ## Case notes
 
 ### 9. Community-room supply budget

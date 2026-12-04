@@ -1,0 +1,31 @@
+{
+  "upstream_commit": "d3861524fe06d70d3acfe28e993b6671f50ee022",
+  "files": {
+    "skills/core-tools/bmad-facilitate/SKILL.md": "91de8d77bcff7834120aa85d38a2dcff391be2a02601e15766df96a4221c7204",
+    "skills/core-tools/bmad-facilitate/assets/rubric-document-template.md": "ccf9faf33fa08d92e6bb2c976b3deb1c1f765a1fad8ea5673fe1ba494876c5ad",
+    "skills/core-tools/bmad-facilitate/assets/template-document-template.md": "335576494ed7c1fd7fd05f4f6c8ca96acf43c3ea4ed059776777dbe4e5322498",
+    "skills/core-tools/bmad-facilitate/bmod.toml": "ad04c319ad471e566e7702cd674db9cc27ee5c5a9d9f97e0028b34339b5561ee",
+    "skills/core-tools/bmad-facilitate/customize.toml": "acd34eced894cac89b037ede29ff180a814747b02aad00cce7d9546d39741ac1",
+    "skills/core-tools/bmad-facilitate/help/facilitate.md": "8c8656ba0c0b9317eb0fac373af3c215ddb7102da9677364e9bb3421cf979cfc",
+    "skills/core-tools/bmad-facilitate/references/finalize.md": "090fc6b3761369cc22aa5dbdb5a6291d56721d68ec907379dbc0c1381cdde840",
+    "skills/core-tools/bmad-facilitate/references/headless.md": "94c6a9c03bf40ff0df4930ce2a627e066912e2977788e5882de619fbbf663739",
+    "skills/core-tools/bmad-facilitate/references/rubric-general.md": "9ea404b890e87a4b51d059d23ca9da1fa505600f2de3adfc2f2fe37d82553cf1",
+    "skills/core-tools/bmad-facilitate/references/update-validate.md": "c8577508235b800a96e8cebe03987743755b28c41dd0c2a05f8d6a89c9fc303c",
+    "skills/core-tools/bmad-facilitate/scripts/frontmatter.py": "8fde5bcdae46eb172a06face521b23b8cc883db1a56e71533efa5572154620ec",
+    "skills/core-tools/bmad-facilitate/scripts/progress.py": "235e164b5a1b4292d84d9e077eaf89f6e93fd7bd6f78d116ee1246ad4afa9f34",
+    "skills/method/bmad-agent-analyst/SKILL.md": "d0ccf912b649bec13bf7e5820f27fca0c13e63cdfe5017ed56392be42a8b74e2",
+    "skills/method/bmad-agent-analyst/bmod.toml": "1666fbb66430bf3aa94f260b5d528d85e377b9d1b3895880d66c7e6b37276413",
+    "skills/method/bmad-agent-analyst/customize.toml": "405eb1ba7b9f83b1c07a830ad87d4f0d8f8da457cfaf2abc660af1a7382859df",
+    "skills/core-tools/bmad/scripts/config_utils.py": "7ad9f52922d0f0120e1340c7d2b859c3b3dc4c2cfcaf1bdffee57bf4db6b2830",
+    "skills/core-tools/bmad/scripts/resolve_config.py": "21ea0e19cc36f5acfad5676184f9c88a54bb55f04fa51da09f2e47f50be07289",
+    "skills/core-tools/bmad/scripts/resolve_customization.py": "a0d954f41acef9033952e11db0a8c69cf55ac5715957a4cf938d95608b6352ec",
+    "skills/core-tools/bmad/scripts/list_templates.py": "5795e26f34ecaee95b675f6010f6361fb09162aee77f43929f15f93f9bf148a8",
+    "skills/core-tools/bmad/scripts/frontmatter.py": "8fde5bcdae46eb172a06face521b23b8cc883db1a56e71533efa5572154620ec",
+    "skills/method/bmod-method/doc-templates/template-brief.md": "62e27da2ee78f0b4f77e6b4510ca2a1ee476ffd41500438a10c8a4ed5c94e764",
+    "skills/method/bmod-method/doc-templates/guidance-method.md": "fa19e54c2ecf6045de1b0bb10a13b80ddfc6b05addd65d986813247837087334",
+    "skills/method/bmod-method/doc-templates/rubric-planning.md": "e45238b7e7be8a8f7a918d3531f781d9557673f9a2b6c031f76d329ad2c058cb"
+  },
+  "runtime_dependencies": {
+    "pyyaml": "6.0.3"
+  }
+}

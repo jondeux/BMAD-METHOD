@@ -1,0 +1,77 @@
+{
+  "version": 2,
+  "started_at": 1796218616.0014527,
+  "request": null,
+  "worker": null,
+  "native_worker": null,
+  "native_partial": [],
+  "native_build_attempts": [],
+  "verifier": null,
+  "budget_extensions": [],
+  "phase": "route",
+  "status": "capability-unavailable",
+  "attempts": [],
+  "answers": [],
+  "proposals": [],
+  "approvals": [],
+  "replacements": [],
+  "run_id": "cf255a25c34b491c925a41e7f0b8fddb",
+  "attempt_version": 2,
+  "intake_version": 1,
+  "intake_revision": 1,
+  "intake": {
+    "text": "Turn the supplied transcript into a cited note.",
+    "route_id": "sources",
+    "subtype": "ingest-note",
+    "kind": "non-code",
+    "authority": {
+      "mode": "C",
+      "outcome": "Produce a cited transcript note",
+      "deliverable": "Cited transcript note"
+    },
+    "checks": {
+      "source_note_fidelity": {
+        "kind": "source-inspection",
+        "behavior": "Every factual item cites the supplied source and no claim exceeds it.",
+        "required_sources": [
+          "intake",
+          "artifact"
+        ]
+      }
+    },
+    "sources": [
+      {
+        "id": "transcript-1",
+        "excerpt": "The team approved the Tuesday trial.",
+        "readable": true
+      }
+    ],
+    "budget": 3
+  },
+  "budget": 3,
+  "intake_catalog_version": 1,
+  "classification": {
+    "route_id": "sources",
+    "subtype": "ingest-note",
+    "source": "owner",
+    "intake_revision": 1
+  },
+  "intake_gate": {
+    "code": "unsupported-selection",
+    "message": "The selected route and subtype have no local delivery handler."
+  },
+  "intake_history": [
+    {
+      "revision": 1,
+      "catalog_version": 1,
+      "route_id": "sources",
+      "subtype": "ingest-note",
+      "decision_source": "owner",
+      "gate": "capability-unavailable",
+      "reason": "unsupported-selection",
+      "subscription_host": null,
+      "phase": "route",
+      "after_dispatch": 0
+    }
+  ]
+}
